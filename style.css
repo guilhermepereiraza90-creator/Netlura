@@ -1,0 +1,202 @@
+/* Estilos inspirados na Netflix para a página de seleção de perfis */
+/*
+  - `body`: estabelece tema escuro, centralização e altura mínima total da tela.
+  - `main`: controlará largura máxima e alinhamento de conteúdo interno.
+  - `h1`: tamanho grande do título principal.
+  - `.profiles`: cria layout flexível para cartões de perfis com quebra automática.
+  - `.profile`: estilo de cartão perfil com hover animado.
+  - `media queries`: ajustam para mobile, tablet, desktop médio e grande.
+*/
+
+/* Variáveis CSS para temas */
+:root {
+    --bg-color: #000; /* Fundo escuro */
+    --text-color: #fff; /* Texto claro */
+    --border-color: #fff; /* Borda clara */
+    --hover-bg: #333; /* Fundo hover escuro */
+}
+
+/* Tema claro */
+.light-mode {
+    --bg-color: #fff; /* Fundo claro */
+    --text-color: #000; /* Texto escuro */
+    --border-color: #000; /* Borda escura */
+    --hover-bg: #f0f0f0; /* Fundo hover claro */
+}
+
+body {
+    background-color: var(--bg-color); /* Usa variável para fundo */
+    color: var(--text-color); /* Usa variável para texto */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Define a família de fontes, priorizando Helvetica Neue, similar à Netflix */
+    margin: 0; /* Remove as margens externas do body */
+    padding: 0; /* Remove o preenchimento interno do body */
+    display: flex; /* Usa flexbox para layout */
+    justify-content: center; /* Centraliza o conteúdo horizontalmente */
+    align-items: center; /* Centraliza o conteúdo verticalmente */
+    min-height: 100vh; /* Define a altura mínima como 100% da altura da viewport */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Transição suave para mudança de tema */
+}
+
+main {
+    text-align: center; /* Alinha o texto ao centro */
+    max-width: 1200px; /* Define a largura máxima do main */
+    padding: 20px; /* Adiciona preenchimento interno de 20px */
+}
+
+h1 {
+    font-size: 3rem; /* Define o tamanho da fonte como 3rem (grande) */
+    margin-bottom: 2rem; /* Adiciona margem inferior de 2rem */
+    font-weight: 400; /* Define o peso da fonte como normal (não negrito) */
+}
+
+.profiles {
+    display: flex; /* Usa flexbox para o layout dos perfis */
+    justify-content: center; /* Centraliza os itens horizontalmente */
+    gap: 2rem; /* Adiciona espaço de 2rem entre os itens */
+}
+
+.profiles ul {
+    list-style: none; /* Remove os marcadores da lista */
+    padding: 0; /* Remove o preenchimento interno da lista */
+    margin: 0; /* Remove as margens da lista */
+    display: flex; /* Usa flexbox para a lista */
+    gap: 2rem; /* Adiciona espaço de 2rem entre os itens da lista */
+}
+
+.profile {
+    display: flex; /* Usa flexbox para cada perfil */
+    flex-direction: column; /* Organiza os itens em coluna (imagem e texto) */
+    align-items: center; /* Centraliza os itens horizontalmente */
+    cursor: pointer; /* Muda o cursor para pointer ao passar o mouse */
+    transition: transform 0.3s ease; /* Adiciona transição suave para transformações */
+}
+
+.profile:hover {
+    transform: scale(1.1); /* Aumenta o tamanho do perfil em 10% no hover */
+}
+
+.profile a {
+    text-decoration: none; /* Remove o sublinhado dos links */
+    color: inherit; /* Herda a cor do texto do pai */
+}
+
+.profile img {
+    width: 150px; /* Define a largura da imagem como 150px */
+    height: 150px; /* Define a altura da imagem como 150px */
+    border-radius: 8px; /* Arredonda as bordas da imagem em 8px */
+    object-fit: cover; /* Ajusta a imagem para cobrir o espaço sem distorcer */
+    border: 3px solid transparent; /* Adiciona uma borda transparente de 3px */
+    transition: border-color 0.3s ease; /* Adiciona transição suave para a cor da borda */
+}
+
+.profile:hover img {
+    border-color: var(--border-color); /* Usa variável para borda */
+}
+
+.profile p {
+    margin-top: 0.5rem; /* Adiciona margem superior de 0.5rem ao parágrafo */
+    font-size: 1.2rem; /* Define o tamanho da fonte como 1.2rem */
+    font-weight: 300; /* Define o peso da fonte como leve */
+}
+
+/* Botão de toggle para dark/light mode */
+#theme-toggle {
+    position: fixed; /* Posiciona fixo no canto superior direito */
+    top: 20px;
+    right: 20px;
+    background-color: var(--bg-color); /* Fundo variável */
+    color: var(--text-color); /* Texto variável */
+    border: none; /* Remove a borda */
+    padding: 10px;
+    border-radius: 50%; /* Forma circular */
+    cursor: pointer;
+    font-size: 1.5rem; /* Tamanho do emoji */
+    width: 50px; /* Largura fixa */
+    height: 50px; /* Altura fixa */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease; /* Transição suave */
+}
+
+#theme-toggle:hover {
+    background-color: var(--hover-bg); /* Fundo hover variável */
+}
+
+/*
+  Responsividade:
+  - max-width: 480px => Mobile pequeno (iphone/phones)
+  - 481px - 768px => Tablet / mobile landscape
+  - 769px - 1199px => Desktop médio
+  - min-width: 1200px => Desktop amplo
+*/
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.6rem; /* Título mais legível em celular */
+        margin-bottom: 1.2rem;
+    }
+    .profile img {
+        width: 100px;
+        height: 100px;
+    }
+    .profile p {
+        font-size: 1rem;
+    }
+    .profiles ul {
+        gap: 0.8rem;
+        flex-wrap: wrap; /* Permite quebra de linha em telas muito pequenas */
+    }
+    main {
+        padding: 12px;
+    }
+    #theme-toggle {
+        width: 40px; /* Reduz o tamanho do botão em mobile */
+        height: 40px;
+        font-size: 1.2rem;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    h1 {
+        font-size: 2rem; /* Reduz o tamanho da fonte do h1 para tablets */
+    }
+    .profile img {
+        width: 120px;
+        height: 120px;
+    }
+    .profile p {
+        font-size: 1.1rem;
+    }
+    .profiles ul {
+        gap: 1rem;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    .profile img {
+        width: 140px;
+        height: 140px;
+    }
+    .profiles ul {
+        gap: 1.5rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    h1 {
+        font-size: 3.5rem; /* Título maior para desktop amplo */
+    }
+    .profile img {
+        width: 180px;
+        height: 180px;
+    }
+    .profiles ul {
+        gap: 2.5rem;
+    }
+    main {
+        padding: 40px;
+    }
+}  

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Botão para alternar entre dark e light mode -->
+    <button id="theme-toggle" aria-label="Alternar tema">🌙</button>
+    <main>
+        <h1>Quem está assistindo?</h1>
+        <section class="profiles">
+            <!-- Lista não ordenada de perfis -->
+            <ul>
+                <li class="profile">
+                    <a href="./catalogo/catalogo.html" class="perfil 1">
+                        <figure class="avatar-container">
+                            <span class="imagem-perfil tema-cris" aria-hidden="true">
+                                <span class="icone-avatar">
+                                    <img src="/assets/Foto de Perfil 1.jpg" alt="Uma ilustração vibrante de estilo artístico digital mostra um jovem piscando em frente a um fundo cósmico circular, rodeado por elementos de cinema como pipoca e rolos de filme, com o nome FILMBUFF99 em destaque na parte inferior.">
+                                    <p>Gustavo</p>
+                                </span>
+                            </span>
+                        </figure>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="./catalogo/catalogo.html" class="perfil 2">
+                        <figure class="avatar-container">
+                            <span class="imagem-perfil tema-cris" aria-hidden="true">
+                                <span class="icone-avatar">
+                                    <img src="/assets/Foto de Perfil 2.jpg" alt="Uma ilustração vibrante de estilo artístico digital mostra um jovem piscando em frente a um fundo cósmico circular, rodeado por elementos de cinema como pipoca e rolos de filme, com o nome Thiago em destaque na parte inferior.">
+                                    <p>Thiago</p>
+                                </span>
+                            </span>
+                        </figure>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="./catalogo/catalogo.html" class="perfil 3">
+                        <figure class="avatar-container">
+                            <span class="imagem-perfil tema-cris" aria-hidden="true">
+                                <span class="icone-avatar">
+                                    <img src="/assets/Foto de Perfil 3.jpg" alt="Uma ilustração com uma mulher comendo pipoca sentada em um sofa dentro de um abiente com as paredes escuras, uma máquina de filme, uma placa movies e um filme passando na tela.">
+                                    <p>Camila</p>
+                                </span>
+                            </span>
+                        </figure>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+    <!-- Script para funcionalidade de dark/light mode -->
+    <script src="script.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
